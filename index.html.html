@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    
+        <script>
+            L_NO_TOUCH = false;
+            L_DISABLE_3D = false;
+        </script>
+    
+    <style>html, body {width: 100%;height: 100%;margin: 0;padding: 0;}</style>
+    <style>#map {position:absolute;top:0;bottom:0;right:0;left:0;}</style>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_6b01a5d4a402b84ccbc3ada3c00e5d2b {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+        
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/3.5.5/d3.min.js"></script>
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_6b01a5d4a402b84ccbc3ada3c00e5d2b" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_6b01a5d4a402b84ccbc3ada3c00e5d2b = L.map(
+                "map_6b01a5d4a402b84ccbc3ada3c00e5d2b",
+                {
+                    center: [-33.363868494739286, -70.73336336298838],
+                    crs: L.CRS.EPSG3857,
+                    zoom: 13,
+                    zoomControl: true,
+                    preferCanvas: false,
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_376ad7fa4ce8d9779cdc251c45942d52 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {"attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e", "detectRetina": false, "maxNativeZoom": 20, "maxZoom": 20, "minZoom": 0, "noWrap": false, "opacity": 1, "subdomains": "abcd", "tms": false}
+            );
+        
+    
+            tile_layer_376ad7fa4ce8d9779cdc251c45942d52.addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+    var color_map_8944bed5a2ef4ca389e9e470aee66731 = {};
+
+    
+    color_map_8944bed5a2ef4ca389e9e470aee66731.color = d3.scale.threshold()
+              .domain([35.0, 35.22044088176353, 35.44088176352705, 35.66132264529058, 35.881763527054105, 36.102204408817634, 36.322645290581164, 36.54308617234469, 36.763527054108216, 36.983967935871746, 37.20440881763527, 37.4248496993988, 37.64529058116233, 37.86573146292585, 38.08617234468938, 38.3066132264529, 38.52705410821643, 38.74749498997996, 38.967935871743485, 39.188376753507015, 39.40881763527054, 39.62925851703407, 39.8496993987976, 40.07014028056112, 40.29058116232465, 40.51102204408818, 40.7314629258517, 40.95190380761523, 41.17234468937876, 41.392785571142284, 41.61322645290581, 41.833667334669336, 42.054108216432866, 42.274549098196395, 42.49498997995992, 42.71543086172345, 42.93587174348697, 43.1563126252505, 43.37675350701403, 43.59719438877755, 43.81763527054108, 44.03807615230461, 44.258517034068134, 44.478957915831664, 44.699398797595194, 44.91983967935872, 45.140280561122246, 45.360721442885776, 45.5811623246493, 45.80160320641283, 46.02204408817635, 46.24248496993988, 46.4629258517034, 46.68336673346693, 46.90380761523046, 47.124248496993985, 47.344689378757515, 47.565130260521045, 47.78557114228457, 48.0060120240481, 48.22645290581163, 48.44689378757515, 48.66733466933868, 48.88777555110221, 49.10821643286573, 49.32865731462926, 49.549098196392784, 49.76953907815631, 49.989979959919836, 50.210420841683366, 50.430861723446895, 50.65130260521042, 50.87174348697395, 51.09218436873748, 51.312625250501, 51.53306613226453, 51.75350701402806, 51.97394789579158, 52.19438877755511, 52.41482965931864, 52.635270541082164, 52.85571142284569, 53.076152304609224, 53.296593186372746, 53.51703406813627, 53.7374749498998, 53.95791583166333, 54.17835671342685, 54.39879759519038, 54.61923847695391, 54.83967935871743, 55.06012024048096, 55.28056112224449, 55.501002004008015, 55.721442885771545, 55.941883767535074, 56.1623246492986, 56.38276553106212, 56.60320641282566, 56.82364729458918, 57.0440881763527, 57.26452905811623, 57.48496993987976, 57.705410821643284, 57.92585170340681, 58.14629258517034, 58.366733466933866, 58.587174348697395, 58.807615230460925, 59.02805611222445, 59.24849699398798, 59.46893787575151, 59.68937875751503, 59.90981963927855, 60.13026052104209, 60.35070140280561, 60.571142284569135, 60.791583166332664, 61.012024048096194, 61.23246492985972, 61.452905811623246, 61.673346693386776, 61.8937875751503, 62.11422845691383, 62.33466933867736, 62.55511022044088, 62.77555110220441, 62.99599198396794, 63.21643286573146, 63.436873747494985, 63.65731462925852, 63.877755511022045, 64.09819639278557, 64.3186372745491, 64.53907815631263, 64.75951903807615, 64.97995991983967, 65.20040080160321, 65.42084168336673, 65.64128256513027, 65.86172344689379, 66.08216432865731, 66.30260521042084, 66.52304609218437, 66.7434869739479, 66.96392785571142, 67.18436873747495, 67.40480961923848, 67.625250501002, 67.84569138276552, 68.06613226452906, 68.28657314629258, 68.50701402805612, 68.72745490981964, 68.94789579158316, 69.16833667334669, 69.38877755511022, 69.60921843687375, 69.82965931863728, 70.0501002004008, 70.27054108216433, 70.49098196392785, 70.71142284569137, 70.93186372745491, 71.15230460921845, 71.37274549098197, 71.59318637274549, 71.81362725450902, 72.03406813627254, 72.25450901803607, 72.4749498997996, 72.69539078156313, 72.91583166332666, 73.13627254509018, 73.3567134268537, 73.57715430861722, 73.79759519038076, 74.0180360721443, 74.23847695390782, 74.45891783567134, 74.67935871743487, 74.89979959919839, 75.12024048096193, 75.34068136272545, 75.56112224448898, 75.78156312625251, 76.00200400801603, 76.22244488977955, 76.44288577154309, 76.66332665330661, 76.88376753507015, 77.10420841683367, 77.3246492985972, 77.54509018036072, 77.76553106212424, 77.98597194388778, 78.20641282565131, 78.42685370741484, 78.64729458917836, 78.86773547094188, 79.0881763527054, 79.30861723446894, 79.52905811623246, 79.749498997996, 79.96993987975952, 80.19038076152304, 80.41082164328657, 80.63126252505009, 80.85170340681363, 81.07214428857716, 81.29258517034069, 81.51302605210421, 81.73346693386773, 81.95390781563125, 82.17434869739479, 82.39478957915831, 82.61523046092185, 82.83567134268537, 83.0561122244489, 83.27655310621242, 83.49699398797596, 83.71743486973948, 83.93787575150301, 84.15831663326654, 84.37875751503006, 84.59919839679358, 84.8196392785571, 85.04008016032064, 85.26052104208418, 85.4809619238477, 85.70140280561122, 85.92184368737475, 86.14228456913827, 86.3627254509018, 86.58316633266533, 86.80360721442887, 87.02404809619239, 87.24448897795591, 87.46492985971943, 87.68537074148296, 87.90581162324649, 88.12625250501003, 88.34669338677355, 88.56713426853707, 88.7875751503006, 89.00801603206412, 89.22845691382766, 89.44889779559118, 89.66933867735472, 89.88977955911824, 90.11022044088176, 90.33066132264528, 90.55110220440882, 90.77154308617234, 90.99198396793588, 91.2124248496994, 91.43286573146293, 91.65330661322645, 91.87374749498997, 92.09418837675351, 92.31462925851704, 92.53507014028057, 92.75551102204409, 92.97595190380761, 93.19639278557113, 93.41683366733467, 93.6372745490982, 93.85771543086173, 94.07815631262525, 94.29859719438878, 94.5190380761523, 94.73947895791582, 94.95991983967936, 95.1803607214429, 95.40080160320642, 95.62124248496994, 95.84168336673346, 96.06212424849699, 96.28256513026052, 96.50300601202404, 96.72344689378758, 96.9438877755511, 97.16432865731463, 97.38476953907815, 97.60521042084169, 97.82565130260521, 98.04609218436875, 98.26653306613227, 98.48697394789579, 98.70741482965931, 98.92785571142284, 99.14829659318637, 99.3687374749499, 99.58917835671343, 99.80961923847696, 100.03006012024048, 100.25050100200401, 100.47094188376754, 100.69138276553106, 100.91182364729458, 101.13226452905812, 101.35270541082164, 101.57314629258516, 101.7935871743487, 102.01402805611222, 102.23446893787575, 102.45490981963928, 102.6753507014028, 102.89579158316633, 103.11623246492987, 103.33667334669339, 103.55711422845691, 103.77755511022045, 103.99799599198397, 104.21843687374749, 104.43887775551102, 104.65931863727455, 104.87975951903807, 105.1002004008016, 105.32064128256513, 105.54108216432866, 105.76152304609218, 105.98196392785572, 106.20240480961924, 106.42284569138276, 106.6432865731463, 106.86372745490982, 107.08416833667334, 107.30460921843688, 107.5250501002004, 107.74549098196393, 107.96593186372745, 108.18637274549098, 108.40681362725451, 108.62725450901803, 108.84769539078157, 109.06813627254509, 109.28857715430861, 109.50901803607215, 109.72945891783567, 109.9498997995992, 110.17034068136273, 110.39078156312625, 110.61122244488978, 110.83166332665331, 111.05210420841684, 111.27254509018036, 111.49298597194388, 111.71342685370742, 111.93386773547094, 112.15430861723446, 112.374749498998, 112.59519038076152, 112.81563126252505, 113.03607214428858, 113.2565130260521, 113.47695390781563, 113.69739478957916, 113.91783567134269, 114.13827655310621, 114.35871743486975, 114.57915831663327, 114.79959919839679, 115.02004008016031, 115.24048096192385, 115.46092184368737, 115.6813627254509, 115.90180360721443, 116.12224448897796, 116.34268537074148, 116.56312625250501, 116.78356713426854, 117.00400801603206, 117.2244488977956, 117.44488977955912, 117.66533066132264, 117.88577154308618, 118.1062124248497, 118.32665330661322, 118.54709418837675, 118.76753507014028, 118.9879759519038, 119.20841683366733, 119.42885771543087, 119.64929859719439, 119.86973947895791, 120.09018036072145, 120.31062124248497, 120.53106212424849, 120.75150300601203, 120.97194388777555, 121.19238476953907, 121.41282565130261, 121.63326653306613, 121.85370741482966, 122.07414829659318, 122.29458917835672, 122.51503006012024, 122.73547094188376, 122.9559118236473, 123.17635270541082, 123.39679358717434, 123.61723446893788, 123.8376753507014, 124.05811623246493, 124.27855711422846, 124.49899799599199, 124.71943887775551, 124.93987975951904, 125.16032064128257, 125.38076152304609, 125.60120240480961, 125.82164328657315, 126.04208416833667, 126.2625250501002, 126.48296593186373, 126.70340681362725, 126.92384769539078, 127.14428857715431, 127.36472945891784, 127.58517034068136, 127.8056112224449, 128.02605210420842, 128.24649298597194, 128.46693386773546, 128.68737474949899, 128.9078156312625, 129.12825651302603, 129.34869739478958, 129.5691382765531, 129.78957915831663, 130.01002004008018, 130.2304609218437, 130.45090180360722, 130.67134268537075, 130.89178356713427, 131.1122244488978, 131.3326653306613, 131.55310621242484, 131.77354709418836, 131.9939879759519, 132.21442885771543, 132.43486973947896, 132.65531062124248, 132.87575150300603, 133.09619238476955, 133.31663326653307, 133.5370741482966, 133.75751503006012, 133.97795591182364, 134.19839679358716, 134.4188376753507, 134.6392785571142, 134.85971943887776, 135.08016032064128, 135.3006012024048, 135.52104208416836, 135.74148296593188, 135.9619238476954, 136.18236472945893, 136.40280561122245, 136.62324649298597, 136.8436873747495, 137.06412825651302, 137.28456913827654, 137.50501002004006, 137.7254509018036, 137.94589178356713, 138.16633266533066, 138.3867735470942, 138.60721442885773, 138.82765531062125, 139.04809619238478, 139.2685370741483, 139.48897795591182, 139.70941883767534, 139.92985971943887, 140.1503006012024, 140.3707414829659, 140.59118236472946, 140.81162324649299, 141.0320641282565, 141.25250501002006, 141.47294589178358, 141.6933867735471, 141.91382765531063, 142.13426853707415, 142.35470941883767, 142.5751503006012, 142.79559118236472, 143.01603206412824, 143.23647294589176, 143.4569138276553, 143.67735470941884, 143.89779559118236, 144.1182364729459, 144.33867735470943, 144.55911823647295, 144.77955911823648, 145.0])
+              .range(['#fde0ddff', '#fde0ddff', '#fde0ddff', '#fddfddff', '#fddfdcff', '#fddedcff', '#fddedcff', '#fddedcff', '#fddddbff', '#fddddbff', '#fddcdbff', '#fddcdbff', '#fddcdaff', '#fddbdaff', '#fddbdaff', '#fddadaff', '#fddadaff', '#fddad9ff', '#fdd9d9ff', '#fdd9d9ff', '#fdd9d9ff', '#fdd8d8ff', '#fdd8d8ff', '#fdd7d8ff', '#fdd7d8ff', '#fdd7d7ff', '#fdd6d7ff', '#fdd6d7ff', '#fdd5d7ff', '#fdd5d6ff', '#fdd5d6ff', '#fdd4d6ff', '#fdd4d6ff', '#fdd3d5ff', '#fdd3d5ff', '#fdd3d5ff', '#fdd2d5ff', '#fdd2d4ff', '#fdd1d4ff', '#fdd1d4ff', '#fdd1d4ff', '#fdd0d3ff', '#fdd0d3ff', '#fdd0d3ff', '#fdcfd3ff', '#fdcfd3ff', '#fdced2ff', '#fdced2ff', '#fdced2ff', '#fdcdd2ff', '#fdcdd1ff', '#fdccd1ff', '#fdccd1ff', '#fdccd1ff', '#fdcbd0ff', '#fccbd0ff', '#fccad0ff', '#fccad0ff', '#fccacfff', '#fcc9cfff', '#fcc9cfff', '#fcc8cfff', '#fcc8ceff', '#fcc8ceff', '#fcc7ceff', '#fcc7ceff', '#fcc6cdff', '#fcc6cdff', '#fcc6cdff', '#fcc5cdff', '#fcc5ccff', '#fcc5ccff', '#fcc4ccff', '#fcc4ccff', '#fcc3ccff', '#fcc3cbff', '#fcc3cbff', '#fcc2cbff', '#fcc2cbff', '#fcc1caff', '#fcc1caff', '#fcc1caff', '#fcc0caff', '#fcc0c9ff', '#fcbfc9ff', '#fcbfc9ff', '#fcbfc9ff', '#fcbec8ff', '#fcbec8ff', '#fcbdc8ff', '#fcbdc8ff', '#fcbdc7ff', '#fcbcc7ff', '#fcbcc7ff', '#fcbcc7ff', '#fcbbc6ff', '#fcbbc6ff', '#fcbac6ff', '#fcbac6ff', '#fcbac5ff', '#fcb9c5ff', '#fcb9c5ff', '#fcb8c5ff', '#fcb8c4ff', '#fcb8c4ff', '#fcb7c4ff', '#fcb7c4ff', '#fcb6c4ff', '#fcb6c3ff', '#fcb6c3ff', '#fcb5c3ff', '#fbb5c3ff', '#fbb4c2ff', '#fbb4c2ff', '#fbb4c2ff', '#fbb3c2ff', '#fbb3c1ff', '#fbb2c1ff', '#fbb2c1ff', '#fbb2c1ff', '#fbb1c0ff', '#fbb1c0ff', '#fbb1c0ff', '#fbb0c0ff', '#fbb0bfff', '#fbafbfff', '#fbafbfff', '#fbafbfff', '#fbaebeff', '#fbaebeff', '#fbadbeff', '#fbadbeff', '#fbadbdff', '#fbacbdff', '#fbacbdff', '#fbabbdff', '#fbabbdff', '#fbabbcff', '#fbaabcff', '#fbaabcff', '#fba9bcff', '#fba9bbff', '#fba9bbff', '#fba8bbff', '#fba8bbff', '#fba7baff', '#fba7baff', '#fba7baff', '#fba6baff', '#fba6b9ff', '#fba6b9ff', '#fba5b9ff', '#fba5b9ff', '#fba4b8ff', '#fba4b8ff', '#fba4b8ff', '#fba3b8ff', '#fba3b7ff', '#fba2b7ff', '#fba2b7ff', '#fba2b7ff', '#fba1b6ff', '#fba1b6ff', '#fba0b6ff', '#fba0b6ff', '#fba0b6ff', '#fa9fb5ff', '#fa9fb5ff', '#fa9eb5ff', '#fa9db5ff', '#f99cb4ff', '#f99bb4ff', '#f99bb4ff', '#f89ab3ff', '#f899b3ff', '#f898b3ff', '#f797b3ff', '#f797b2ff', '#f796b2ff', '#f695b2ff', '#f694b2ff', '#f693b1ff', '#f593b1ff', '#f592b1ff', '#f591b1ff', '#f590b0ff', '#f48fb0ff', '#f48fb0ff', '#f48eb0ff', '#f38dafff', '#f38cafff', '#f38bafff', '#f28bafff', '#f28aaeff', '#f289aeff', '#f188aeff', '#f187aeff', '#f187adff', '#f086adff', '#f085adff', '#f084acff', '#ef84acff', '#ef83acff', '#ef82acff', '#ee81abff', '#ee80abff', '#ee80abff', '#ed7fabff', '#ed7eaaff', '#ed7daaff', '#ed7caaff', '#ec7caaff', '#ec7ba9ff', '#ec7aa9ff', '#eb79a9ff', '#eb78a9ff', '#eb78a8ff', '#ea77a8ff', '#ea76a8ff', '#ea75a8ff', '#e974a7ff', '#e974a7ff', '#e973a7ff', '#e872a7ff', '#e871a6ff', '#e870a6ff', '#e770a6ff', '#e76fa5ff', '#e76ea5ff', '#e66da5ff', '#e66ca5ff', '#e66ca4ff', '#e56ba4ff', '#e56aa4ff', '#e569a4ff', '#e568a3ff', '#e468a3ff', '#e467a3ff', '#e466a3ff', '#e365a2ff', '#e364a2ff', '#e364a2ff', '#e263a2ff', '#e262a1ff', '#e261a1ff', '#e160a1ff', '#e160a1ff', '#e15fa0ff', '#e05ea0ff', '#e05da0ff', '#e05c9fff', '#df5c9fff', '#df5b9fff', '#df5a9fff', '#de599eff', '#de589eff', '#de589eff', '#dd579eff', '#dd569dff', '#dd559dff', '#dd549dff', '#dc549dff', '#dc539cff', '#dc529cff', '#db519cff', '#db519cff', '#db509bff', '#da4f9bff', '#da4e9bff', '#da4d9bff', '#d94d9aff', '#d94c9aff', '#d94b9aff', '#d84a9aff', '#d84999ff', '#d84999ff', '#d74899ff', '#d74798ff', '#d74698ff', '#d64598ff', '#d64598ff', '#d64497ff', '#d54397ff', '#d54297ff', '#d54197ff', '#d54196ff', '#d44096ff', '#d43f96ff', '#d43e96ff', '#d33d95ff', '#d33d95ff', '#d33c95ff', '#d23b95ff', '#d23a94ff', '#d23994ff', '#d13994ff', '#d13894ff', '#d13793ff', '#d03693ff', '#d03593ff', '#d03593ff', '#cf3492ff', '#cf3392ff', '#cf3292ff', '#ce3191ff', '#ce3191ff', '#ce3091ff', '#cd2f91ff', '#cd2e90ff', '#cd2d90ff', '#cd2d90ff', '#cc2c90ff', '#cc2b8fff', '#cc2a8fff', '#cb298fff', '#cb298fff', '#cb288eff', '#ca278eff', '#ca268eff', '#ca258eff', '#c9258dff', '#c9248dff', '#c9238dff', '#c8228dff', '#c8228cff', '#c8218cff', '#c7208cff', '#c71f8cff', '#c71e8bff', '#c61e8bff', '#c61d8bff', '#c61c8aff', '#c51b8aff', '#c51b8aff', '#c51a8aff', '#c41a8aff', '#c41a8aff', '#c31a8aff', '#c31a89ff', '#c21a89ff', '#c21989ff', '#c21989ff', '#c11989ff', '#c11989ff', '#c01989ff', '#c01989ff', '#bf1989ff', '#bf1888ff', '#be1888ff', '#be1888ff', '#bd1888ff', '#bd1888ff', '#bd1888ff', '#bc1788ff', '#bc1788ff', '#bb1787ff', '#bb1787ff', '#ba1787ff', '#ba1787ff', '#b91687ff', '#b91687ff', '#b81687ff', '#b81687ff', '#b81687ff', '#b71686ff', '#b71686ff', '#b61586ff', '#b61586ff', '#b51586ff', '#b51586ff', '#b41586ff', '#b41586ff', '#b31486ff', '#b31485ff', '#b31485ff', '#b21485ff', '#b21485ff', '#b11485ff', '#b11385ff', '#b01385ff', '#b01385ff', '#af1384ff', '#af1384ff', '#ae1384ff', '#ae1384ff', '#ae1284ff', '#ad1284ff', '#ad1284ff', '#ac1284ff', '#ac1284ff', '#ab1283ff', '#ab1183ff', '#aa1183ff', '#aa1183ff', '#aa1183ff', '#a91183ff', '#a91183ff', '#a81183ff', '#a81083ff', '#a71082ff', '#a71082ff', '#a61082ff', '#a61082ff', '#a51082ff', '#a50f82ff', '#a50f82ff', '#a40f82ff', '#a40f82ff', '#a30f81ff', '#a30f81ff', '#a20e81ff', '#a20e81ff', '#a10e81ff', '#a10e81ff', '#a00e81ff', '#a00e81ff', '#a00e80ff', '#9f0d80ff', '#9f0d80ff', '#9e0d80ff', '#9e0d80ff', '#9d0d80ff', '#9d0d80ff', '#9c0c80ff', '#9c0c80ff', '#9b0c7fff', '#9b0c7fff', '#9b0c7fff', '#9a0c7fff', '#9a0b7fff', '#990b7fff', '#990b7fff', '#980b7fff', '#980b7fff', '#970b7eff', '#970b7eff', '#960a7eff', '#960a7eff', '#960a7eff', '#950a7eff', '#950a7eff', '#940a7eff', '#94097eff', '#93097dff', '#93097dff', '#92097dff', '#92097dff', '#92097dff', '#91097dff', '#91087dff', '#90087dff', '#90087cff', '#8f087cff', '#8f087cff', '#8e087cff', '#8e077cff', '#8d077cff', '#8d077cff', '#8d077cff', '#8c077cff', '#8c077bff', '#8b067bff', '#8b067bff', '#8a067bff', '#8a067bff', '#89067bff', '#89067bff', '#88067bff', '#88057bff', '#88057aff', '#87057aff', '#87057aff', '#86057aff', '#86057aff', '#85047aff', '#85047aff', '#84047aff', '#840479ff', '#830479ff', '#830479ff', '#830379ff', '#820379ff', '#820379ff', '#810379ff', '#810379ff', '#800379ff', '#800378ff', '#7f0278ff', '#7f0278ff', '#7f0278ff', '#7e0278ff', '#7e0278ff', '#7d0278ff', '#7d0178ff', '#7c0178ff', '#7c0177ff', '#7b0177ff', '#7b0177ff', '#7a0177ff', '#7a0177ff']);
+    
+
+    color_map_8944bed5a2ef4ca389e9e470aee66731.x = d3.scale.linear()
+              .domain([35.0, 145.0])
+              .range([0, 450 - 50]);
+
+    color_map_8944bed5a2ef4ca389e9e470aee66731.legend = L.control({position: 'topright'});
+    color_map_8944bed5a2ef4ca389e9e470aee66731.legend.onAdd = function (map) {var div = L.DomUtil.create('div', 'legend'); return div};
+    color_map_8944bed5a2ef4ca389e9e470aee66731.legend.addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+
+    color_map_8944bed5a2ef4ca389e9e470aee66731.xAxis = d3.svg.axis()
+        .scale(color_map_8944bed5a2ef4ca389e9e470aee66731.x)
+        .orient("top")
+        .tickSize(1)
+        .tickValues([35.0, 71.66666666666666, 108.33333333333333, 145.0]);
+
+    color_map_8944bed5a2ef4ca389e9e470aee66731.svg = d3.select(".legend.leaflet-control").append("svg")
+        .attr("id", 'legend')
+        .attr("width", 450)
+        .attr("height", 40);
+
+    color_map_8944bed5a2ef4ca389e9e470aee66731.g = color_map_8944bed5a2ef4ca389e9e470aee66731.svg.append("g")
+        .attr("class", "key")
+        .attr("transform", "translate(25,16)");
+
+    color_map_8944bed5a2ef4ca389e9e470aee66731.g.selectAll("rect")
+        .data(color_map_8944bed5a2ef4ca389e9e470aee66731.color.range().map(function(d, i) {
+          return {
+            x0: i ? color_map_8944bed5a2ef4ca389e9e470aee66731.x(color_map_8944bed5a2ef4ca389e9e470aee66731.color.domain()[i - 1]) : color_map_8944bed5a2ef4ca389e9e470aee66731.x.range()[0],
+            x1: i < color_map_8944bed5a2ef4ca389e9e470aee66731.color.domain().length ? color_map_8944bed5a2ef4ca389e9e470aee66731.x(color_map_8944bed5a2ef4ca389e9e470aee66731.color.domain()[i]) : color_map_8944bed5a2ef4ca389e9e470aee66731.x.range()[1],
+            z: d
+          };
+        }))
+      .enter().append("rect")
+        .attr("height", 40 - 30)
+        .attr("x", function(d) { return d.x0; })
+        .attr("width", function(d) { return d.x1 - d.x0; })
+        .style("fill", function(d) { return d.z; });
+
+    color_map_8944bed5a2ef4ca389e9e470aee66731.g.call(color_map_8944bed5a2ef4ca389e9e470aee66731.xAxis).append("text")
+        .attr("class", "caption")
+        .attr("y", 21)
+        .text("Votaci\u00f3n por local");
+    
+            var circle_marker_b128a760e9489400a9eb4d5fbd856b93 = L.circleMarker(
+                [-33.38726795020267, -70.72422674632723],
+                {"bubblingMouseEvents": true, "color": "#9d0d80ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9d0d80ff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 17, "stroke": true, "weight": 3}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+        var popup_e39e59ff8a035fff1621a4be3518aca5 = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_53ffe381e530a7651f01e4e96de1ee47 = $(`<div id="html_53ffe381e530a7651f01e4e96de1ee47" style="width: 100.0%; height: 100.0%;">         <b>Colegio Manquecura Valle Lo Campino </b><br>         Votos: 128         </div>`)[0];
+                popup_e39e59ff8a035fff1621a4be3518aca5.setContent(html_53ffe381e530a7651f01e4e96de1ee47);
+            
+        
+
+        circle_marker_b128a760e9489400a9eb4d5fbd856b93.bindPopup(popup_e39e59ff8a035fff1621a4be3518aca5)
+        ;
+
+        
+    
+    
+            var marker_eee4e198319bf6efb731536feeb36a0c = L.marker(
+                [-33.38726795020267, -70.72422674632723],
+                {}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+            var div_icon_ffae5c2e16e39d143dd6290962836f53 = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:12px;\n                font-weight:bold;\n                color:#4a0000;\n                text-align:center;\n                transform:translate(-50%, -50%);\n            \"\u003e\n                128\n            \u003c/div\u003e\n            "});
+            marker_eee4e198319bf6efb731536feeb36a0c.setIcon(div_icon_ffae5c2e16e39d143dd6290962836f53);
+        
+    
+            var marker_3c43ad9cb9ab76b7c4b09fe0d44f060c = L.marker(
+                [-33.38681795020267, -70.72422674632723],
+                {}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+            var div_icon_d0d02f288040dc25eeca1af6cc2ab1c0 = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:10px;\n                font-weight:bold;\n                color:#222222;\n                text-align:center;\n                white-space:nowrap;\n                background-color:rgba(255,255,255,0.75);\n                padding:2px 4px;\n                border-radius:4px;\n                transform:translate(-50%, -100%);\n            \"\u003e\n                Colegio Manquecura Valle Lo Campino \n            \u003c/div\u003e\n            "});
+            marker_3c43ad9cb9ab76b7c4b09fe0d44f060c.setIcon(div_icon_d0d02f288040dc25eeca1af6cc2ab1c0);
+        
+    
+            var circle_marker_34c1fc5a0e0732782348e5347e33e26e = L.circleMarker(
+                [-33.36119892758392, -70.72899956812445],
+                {"bubblingMouseEvents": true, "color": "#fdd9d9ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdd9d9ff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 17, "stroke": true, "weight": 3}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+        var popup_b734e22a152e2fa7b342f794122ad493 = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_e248a4badf3f52142932158974ef6165 = $(`<div id="html_e248a4badf3f52142932158974ef6165" style="width: 100.0%; height: 100.0%;">         <b>Colegio Melford College</b><br>         Votos: 39         </div>`)[0];
+                popup_b734e22a152e2fa7b342f794122ad493.setContent(html_e248a4badf3f52142932158974ef6165);
+            
+        
+
+        circle_marker_34c1fc5a0e0732782348e5347e33e26e.bindPopup(popup_b734e22a152e2fa7b342f794122ad493)
+        ;
+
+        
+    
+    
+            var marker_a3e58c41b6cd1aabe4e09924fbf837b2 = L.marker(
+                [-33.36119892758392, -70.72899956812445],
+                {}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+            var div_icon_7b356a98c2a2f7b08d014044a4a9d66a = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:12px;\n                font-weight:bold;\n                color:#4a0000;\n                text-align:center;\n                transform:translate(-50%, -50%);\n            \"\u003e\n                39\n            \u003c/div\u003e\n            "});
+            marker_a3e58c41b6cd1aabe4e09924fbf837b2.setIcon(div_icon_7b356a98c2a2f7b08d014044a4a9d66a);
+        
+    
+            var marker_5c191708749e3b51d07515c5727ecb05 = L.marker(
+                [-33.36074892758392, -70.72899956812445],
+                {}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+            var div_icon_66d67ddf8952e4e7bb19cde2f6b6bc0d = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:10px;\n                font-weight:bold;\n                color:#222222;\n                text-align:center;\n                white-space:nowrap;\n                background-color:rgba(255,255,255,0.75);\n                padding:2px 4px;\n                border-radius:4px;\n                transform:translate(-50%, -100%);\n            \"\u003e\n                Colegio Melford College\n            \u003c/div\u003e\n            "});
+            marker_5c191708749e3b51d07515c5727ecb05.setIcon(div_icon_66d67ddf8952e4e7bb19cde2f6b6bc0d);
+        
+    
+            var circle_marker_9a220e7a0be55f7ee9b49fa6862fef2c = L.circleMarker(
+                [-33.362614557659924, -70.72202321749307],
+                {"bubblingMouseEvents": true, "color": "#fde0ddff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fde0ddff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 17, "stroke": true, "weight": 3}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+        var popup_3a6386319c37a734961338ae8eeb175b = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_6b7330aaadf82d6dd6e07af5bb62dda5 = $(`<div id="html_6b7330aaadf82d6dd6e07af5bb62dda5" style="width: 100.0%; height: 100.0%;">         <b>Colegio Novo Mundo</b><br>         Votos: 35         </div>`)[0];
+                popup_3a6386319c37a734961338ae8eeb175b.setContent(html_6b7330aaadf82d6dd6e07af5bb62dda5);
+            
+        
+
+        circle_marker_9a220e7a0be55f7ee9b49fa6862fef2c.bindPopup(popup_3a6386319c37a734961338ae8eeb175b)
+        ;
+
+        
+    
+    
+            var marker_2af7fcf217ef6d1a644e0a6e2f5e71d8 = L.marker(
+                [-33.362614557659924, -70.72202321749307],
+                {}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+            var div_icon_fe9dd456498516abab1591baf10aa8a0 = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:12px;\n                font-weight:bold;\n                color:#4a0000;\n                text-align:center;\n                transform:translate(-50%, -50%);\n            \"\u003e\n                35\n            \u003c/div\u003e\n            "});
+            marker_2af7fcf217ef6d1a644e0a6e2f5e71d8.setIcon(div_icon_fe9dd456498516abab1591baf10aa8a0);
+        
+    
+            var marker_fae11c167ab427bd6e5562e89a545d77 = L.marker(
+                [-33.36216455765992, -70.72202321749307],
+                {}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+            var div_icon_4fe03dc3d5b9ed6974e8da187727e5ab = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:10px;\n                font-weight:bold;\n                color:#222222;\n                text-align:center;\n                white-space:nowrap;\n                background-color:rgba(255,255,255,0.75);\n                padding:2px 4px;\n                border-radius:4px;\n                transform:translate(-50%, -100%);\n            \"\u003e\n                Colegio Novo Mundo\n            \u003c/div\u003e\n            "});
+            marker_fae11c167ab427bd6e5562e89a545d77.setIcon(div_icon_4fe03dc3d5b9ed6974e8da187727e5ab);
+        
+    
+            var circle_marker_a47ce3269061331e1138fbfcd4d5ec70 = L.circleMarker(
+                [-33.356934192364214, -70.73714120135573],
+                {"bubblingMouseEvents": true, "color": "#fba0b6ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fba0b6ff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 17, "stroke": true, "weight": 3}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+        var popup_b4201d985bbb4c8016741b004fb8f8be = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_ccf0ea814e553d5e0fc0e5e2fd4c4257 = $(`<div id="html_ccf0ea814e553d5e0fc0e5e2fd4c4257" style="width: 100.0%; height: 100.0%;">         <b>Colegio Palmares</b><br>         Votos: 71         </div>`)[0];
+                popup_b4201d985bbb4c8016741b004fb8f8be.setContent(html_ccf0ea814e553d5e0fc0e5e2fd4c4257);
+            
+        
+
+        circle_marker_a47ce3269061331e1138fbfcd4d5ec70.bindPopup(popup_b4201d985bbb4c8016741b004fb8f8be)
+        ;
+
+        
+    
+    
+            var marker_4442b48463f8fa73f797bf93ed715510 = L.marker(
+                [-33.356934192364214, -70.73714120135573],
+                {}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+            var div_icon_e239211e3a5c07cf4571ccacd3bde920 = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:12px;\n                font-weight:bold;\n                color:#4a0000;\n                text-align:center;\n                transform:translate(-50%, -50%);\n            \"\u003e\n                71\n            \u003c/div\u003e\n            "});
+            marker_4442b48463f8fa73f797bf93ed715510.setIcon(div_icon_e239211e3a5c07cf4571ccacd3bde920);
+        
+    
+            var marker_38002eb0367197bf3730208a80a6c4fb = L.marker(
+                [-33.35648419236421, -70.73714120135573],
+                {}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+            var div_icon_2375bd658911b0fb3882ee56fc30e3db = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:10px;\n                font-weight:bold;\n                color:#222222;\n                text-align:center;\n                white-space:nowrap;\n                background-color:rgba(255,255,255,0.75);\n                padding:2px 4px;\n                border-radius:4px;\n                transform:translate(-50%, -100%);\n            \"\u003e\n                Colegio Palmares\n            \u003c/div\u003e\n            "});
+            marker_38002eb0367197bf3730208a80a6c4fb.setIcon(div_icon_2375bd658911b0fb3882ee56fc30e3db);
+        
+    
+            var circle_marker_4087a8392e7520f96e92a09ebf1bb644 = L.circleMarker(
+                [-33.36168069924506, -70.73078590399899],
+                {"bubblingMouseEvents": true, "color": "#e66ba4ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e66ba4ff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 17, "stroke": true, "weight": 3}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+        var popup_cc849f42c6971bce05d4603aff2920a0 = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_e2803de779a54e21a5b55f7ad3697cd6 = $(`<div id="html_e2803de779a54e21a5b55f7ad3697cd6" style="width: 100.0%; height: 100.0%;">         <b>Colegio San Adrian de Quilicura</b><br>         Votos: 86         </div>`)[0];
+                popup_cc849f42c6971bce05d4603aff2920a0.setContent(html_e2803de779a54e21a5b55f7ad3697cd6);
+            
+        
+
+        circle_marker_4087a8392e7520f96e92a09ebf1bb644.bindPopup(popup_cc849f42c6971bce05d4603aff2920a0)
+        ;
+
+        
+    
+    
+            var marker_9f4f3d3fa4f0fb5912801a270cff6b0f = L.marker(
+                [-33.36168069924506, -70.73078590399899],
+                {}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+            var div_icon_4bf7fa3ade61b534041dba9bbef3916c = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:12px;\n                font-weight:bold;\n                color:#4a0000;\n                text-align:center;\n                transform:translate(-50%, -50%);\n            \"\u003e\n                86\n            \u003c/div\u003e\n            "});
+            marker_9f4f3d3fa4f0fb5912801a270cff6b0f.setIcon(div_icon_4bf7fa3ade61b534041dba9bbef3916c);
+        
+    
+            var marker_19f94a994c7a875da7e18cfebb86493b = L.marker(
+                [-33.36123069924506, -70.73078590399899],
+                {}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+            var div_icon_5a1653471b6e951ba0d4f1a2278f9ffd = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:10px;\n                font-weight:bold;\n                color:#222222;\n                text-align:center;\n                white-space:nowrap;\n                background-color:rgba(255,255,255,0.75);\n                padding:2px 4px;\n                border-radius:4px;\n                transform:translate(-50%, -100%);\n            \"\u003e\n                Colegio San Adrian de Quilicura\n            \u003c/div\u003e\n            "});
+            marker_19f94a994c7a875da7e18cfebb86493b.setIcon(div_icon_5a1653471b6e951ba0d4f1a2278f9ffd);
+        
+    
+            var circle_marker_dc9a12b8da6f609e4bf4eb9a20eee50c = L.circleMarker(
+                [-33.37032957354808, -70.71965054632807],
+                {"bubblingMouseEvents": true, "color": "#f188aeff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f188aeff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 17, "stroke": true, "weight": 3}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+        var popup_1093e8df5324443f9c411f2c6040f099 = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_35408fe45f73cfdb48b34cf1b6a89155 = $(`<div id="html_35408fe45f73cfdb48b34cf1b6a89155" style="width: 100.0%; height: 100.0%;">         <b>Colegio San Alberto Hurtado</b><br>         Votos: 78         </div>`)[0];
+                popup_1093e8df5324443f9c411f2c6040f099.setContent(html_35408fe45f73cfdb48b34cf1b6a89155);
+            
+        
+
+        circle_marker_dc9a12b8da6f609e4bf4eb9a20eee50c.bindPopup(popup_1093e8df5324443f9c411f2c6040f099)
+        ;
+
+        
+    
+    
+            var marker_112cb28ce98ecbe2062b4edd839fdaba = L.marker(
+                [-33.37032957354808, -70.71965054632807],
+                {}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+            var div_icon_a9e8751d6f83b77a231872dd9507ec2f = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:12px;\n                font-weight:bold;\n                color:#4a0000;\n                text-align:center;\n                transform:translate(-50%, -50%);\n            \"\u003e\n                78\n            \u003c/div\u003e\n            "});
+            marker_112cb28ce98ecbe2062b4edd839fdaba.setIcon(div_icon_a9e8751d6f83b77a231872dd9507ec2f);
+        
+    
+            var marker_da6b2fe8468cccccda8b04e3fabad8b4 = L.marker(
+                [-33.369879573548076, -70.71965054632807],
+                {}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+            var div_icon_6ee706b24c8e51be9d3c7f46a11c28dc = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:10px;\n                font-weight:bold;\n                color:#222222;\n                text-align:center;\n                white-space:nowrap;\n                background-color:rgba(255,255,255,0.75);\n                padding:2px 4px;\n                border-radius:4px;\n                transform:translate(-50%, -100%);\n            \"\u003e\n                Colegio San Alberto Hurtado\n            \u003c/div\u003e\n            "});
+            marker_da6b2fe8468cccccda8b04e3fabad8b4.setIcon(div_icon_6ee706b24c8e51be9d3c7f46a11c28dc);
+        
+    
+            var circle_marker_924ff2b45cb8af018e2dafab6d15e7af = L.circleMarker(
+                [-33.356713077205434, -70.72651651934038],
+                {"bubblingMouseEvents": true, "color": "#e66ba4ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e66ba4ff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 17, "stroke": true, "weight": 3}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+        var popup_6b45625e85ac093f84db74c09f976516 = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_9d988f10fc1d8f364a34c56e36a85829 = $(`<div id="html_9d988f10fc1d8f364a34c56e36a85829" style="width: 100.0%; height: 100.0%;">         <b>Colegio San Carlos de Quilicura</b><br>         Votos: 86         </div>`)[0];
+                popup_6b45625e85ac093f84db74c09f976516.setContent(html_9d988f10fc1d8f364a34c56e36a85829);
+            
+        
+
+        circle_marker_924ff2b45cb8af018e2dafab6d15e7af.bindPopup(popup_6b45625e85ac093f84db74c09f976516)
+        ;
+
+        
+    
+    
+            var marker_a57296cb1c64102c4841e2e45892659a = L.marker(
+                [-33.356713077205434, -70.72651651934038],
+                {}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+            var div_icon_b61eca48ef48155d5cc21ff9910d0a23 = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:12px;\n                font-weight:bold;\n                color:#4a0000;\n                text-align:center;\n                transform:translate(-50%, -50%);\n            \"\u003e\n                86\n            \u003c/div\u003e\n            "});
+            marker_a57296cb1c64102c4841e2e45892659a.setIcon(div_icon_b61eca48ef48155d5cc21ff9910d0a23);
+        
+    
+            var marker_cdff5c64fd5208f876bb66457b30077b = L.marker(
+                [-33.35626307720543, -70.72651651934038],
+                {}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+            var div_icon_63ba5feb78a58c8184d39cd06831f2b8 = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:10px;\n                font-weight:bold;\n                color:#222222;\n                text-align:center;\n                white-space:nowrap;\n                background-color:rgba(255,255,255,0.75);\n                padding:2px 4px;\n                border-radius:4px;\n                transform:translate(-50%, -100%);\n            \"\u003e\n                Colegio San Carlos de Quilicura\n            \u003c/div\u003e\n            "});
+            marker_cdff5c64fd5208f876bb66457b30077b.setIcon(div_icon_63ba5feb78a58c8184d39cd06831f2b8);
+        
+    
+            var circle_marker_05061569f7fec8c1505ad977abb3d79f = L.circleMarker(
+                [-33.36088453218521, -70.72032424632835],
+                {"bubblingMouseEvents": true, "color": "#fba4b8ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fba4b8ff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 17, "stroke": true, "weight": 3}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+        var popup_77cb81e5f93adab9a71a756c3b36de2e = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_599641c048733cd14ad6b10adff9fa60 = $(`<div id="html_599641c048733cd14ad6b10adff9fa60" style="width: 100.0%; height: 100.0%;">         <b>Colegio San Isaac Jogues</b><br>         Votos: 69         </div>`)[0];
+                popup_77cb81e5f93adab9a71a756c3b36de2e.setContent(html_599641c048733cd14ad6b10adff9fa60);
+            
+        
+
+        circle_marker_05061569f7fec8c1505ad977abb3d79f.bindPopup(popup_77cb81e5f93adab9a71a756c3b36de2e)
+        ;
+
+        
+    
+    
+            var marker_a6938e7e69106c533198ea461dd58c73 = L.marker(
+                [-33.36088453218521, -70.72032424632835],
+                {}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+            var div_icon_5458e0887ed516dee5d1f386972aa323 = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:12px;\n                font-weight:bold;\n                color:#4a0000;\n                text-align:center;\n                transform:translate(-50%, -50%);\n            \"\u003e\n                69\n            \u003c/div\u003e\n            "});
+            marker_a6938e7e69106c533198ea461dd58c73.setIcon(div_icon_5458e0887ed516dee5d1f386972aa323);
+        
+    
+            var marker_560675249666e39b1a598d3d79f2fa0f = L.marker(
+                [-33.36043453218521, -70.72032424632835],
+                {}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+            var div_icon_80f55696dc2d7e50346dba0c99e6d02f = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:10px;\n                font-weight:bold;\n                color:#222222;\n                text-align:center;\n                white-space:nowrap;\n                background-color:rgba(255,255,255,0.75);\n                padding:2px 4px;\n                border-radius:4px;\n                transform:translate(-50%, -100%);\n            \"\u003e\n                Colegio San Isaac Jogues\n            \u003c/div\u003e\n            "});
+            marker_560675249666e39b1a598d3d79f2fa0f.setIcon(div_icon_80f55696dc2d7e50346dba0c99e6d02f);
+        
+    
+            var circle_marker_2f280510572eaa6d58fa94ac5b05e06e = L.circleMarker(
+                [-33.361819612586935, -70.75352191749315],
+                {"bubblingMouseEvents": true, "color": "#7a0177ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#7a0177ff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 17, "stroke": true, "weight": 3}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+        var popup_240ef101a178b9dcfab61bbfa2dc6c0d = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_2e1427d9e988f4bfabcd01e599c0e798 = $(`<div id="html_2e1427d9e988f4bfabcd01e599c0e798" style="width: 100.0%; height: 100.0%;">         <b>Colegio San Sebastian de Quilicura</b><br>         Votos: 145         </div>`)[0];
+                popup_240ef101a178b9dcfab61bbfa2dc6c0d.setContent(html_2e1427d9e988f4bfabcd01e599c0e798);
+            
+        
+
+        circle_marker_2f280510572eaa6d58fa94ac5b05e06e.bindPopup(popup_240ef101a178b9dcfab61bbfa2dc6c0d)
+        ;
+
+        
+    
+    
+            var marker_914094831738766a6d3be638f845756b = L.marker(
+                [-33.361819612586935, -70.75352191749315],
+                {}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+            var div_icon_bc902d039a0de6e5977377d950eabc9e = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:12px;\n                font-weight:bold;\n                color:#4a0000;\n                text-align:center;\n                transform:translate(-50%, -50%);\n            \"\u003e\n                145\n            \u003c/div\u003e\n            "});
+            marker_914094831738766a6d3be638f845756b.setIcon(div_icon_bc902d039a0de6e5977377d950eabc9e);
+        
+    
+            var marker_c884d4479f0ab60fd761a9071120b07d = L.marker(
+                [-33.361369612586934, -70.75352191749315],
+                {}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+            var div_icon_fd9064842fef7f5b133036ecc7af9523 = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:10px;\n                font-weight:bold;\n                color:#222222;\n                text-align:center;\n                white-space:nowrap;\n                background-color:rgba(255,255,255,0.75);\n                padding:2px 4px;\n                border-radius:4px;\n                transform:translate(-50%, -100%);\n            \"\u003e\n                Colegio San Sebastian de Quilicura\n            \u003c/div\u003e\n            "});
+            marker_c884d4479f0ab60fd761a9071120b07d.setIcon(div_icon_fd9064842fef7f5b133036ecc7af9523);
+        
+    
+            var circle_marker_0759409fd82e9a63d1598e0c32ec91ae = L.circleMarker(
+                [-33.36920549093645, -70.7242768174927],
+                {"bubblingMouseEvents": true, "color": "#8f087cff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8f087cff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 17, "stroke": true, "weight": 3}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+        var popup_5474217882c3f1e02014eda92ac5f742 = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_09a31f2705cf7f721b5427720a2d8b5f = $(`<div id="html_09a31f2705cf7f721b5427720a2d8b5f" style="width: 100.0%; height: 100.0%;">         <b>Colegio Santa Barbara H.S.</b><br>         Votos: 135         </div>`)[0];
+                popup_5474217882c3f1e02014eda92ac5f742.setContent(html_09a31f2705cf7f721b5427720a2d8b5f);
+            
+        
+
+        circle_marker_0759409fd82e9a63d1598e0c32ec91ae.bindPopup(popup_5474217882c3f1e02014eda92ac5f742)
+        ;
+
+        
+    
+    
+            var marker_7852b8c28071752cd2e9eb2354947e59 = L.marker(
+                [-33.36920549093645, -70.7242768174927],
+                {}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+            var div_icon_6eb2bcab8437d7b476f2fa096fcb5ebb = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:12px;\n                font-weight:bold;\n                color:#4a0000;\n                text-align:center;\n                transform:translate(-50%, -50%);\n            \"\u003e\n                135\n            \u003c/div\u003e\n            "});
+            marker_7852b8c28071752cd2e9eb2354947e59.setIcon(div_icon_6eb2bcab8437d7b476f2fa096fcb5ebb);
+        
+    
+            var marker_328bcd1b6ed55701520fe45a449cdc36 = L.marker(
+                [-33.36875549093645, -70.7242768174927],
+                {}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+            var div_icon_07a36f376d8c4111578b23ba9aba2fc0 = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:10px;\n                font-weight:bold;\n                color:#222222;\n                text-align:center;\n                white-space:nowrap;\n                background-color:rgba(255,255,255,0.75);\n                padding:2px 4px;\n                border-radius:4px;\n                transform:translate(-50%, -100%);\n            \"\u003e\n                Colegio Santa Barbara H.S.\n            \u003c/div\u003e\n            "});
+            marker_328bcd1b6ed55701520fe45a449cdc36.setIcon(div_icon_07a36f376d8c4111578b23ba9aba2fc0);
+        
+    
+            var circle_marker_3e9e9609223b356a500b84e2551f2a1c = L.circleMarker(
+                [-33.3696253720976, -70.73536237516335],
+                {"bubblingMouseEvents": true, "color": "#fba7baff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fba7baff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 17, "stroke": true, "weight": 3}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+        var popup_70caf6c13ee0ba3bd51c89a08d21637b = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_8ca5cbc67e385326ff90278b57a57de3 = $(`<div id="html_8ca5cbc67e385326ff90278b57a57de3" style="width: 100.0%; height: 100.0%;">         <b>Colegio Santa Maria</b><br>         Votos: 67         </div>`)[0];
+                popup_70caf6c13ee0ba3bd51c89a08d21637b.setContent(html_8ca5cbc67e385326ff90278b57a57de3);
+            
+        
+
+        circle_marker_3e9e9609223b356a500b84e2551f2a1c.bindPopup(popup_70caf6c13ee0ba3bd51c89a08d21637b)
+        ;
+
+        
+    
+    
+            var marker_2f647587634a1f58cb305296fb151b38 = L.marker(
+                [-33.3696253720976, -70.73536237516335],
+                {}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+            var div_icon_9a91d19ae61c984161e91517bb2abf34 = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:12px;\n                font-weight:bold;\n                color:#4a0000;\n                text-align:center;\n                transform:translate(-50%, -50%);\n            \"\u003e\n                67\n            \u003c/div\u003e\n            "});
+            marker_2f647587634a1f58cb305296fb151b38.setIcon(div_icon_9a91d19ae61c984161e91517bb2abf34);
+        
+    
+            var marker_f0c6172dd7e9cc2647b941252842dd32 = L.marker(
+                [-33.3691753720976, -70.73536237516335],
+                {}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+            var div_icon_3c0ebbcd6f052e5014bc9e9a99bb1f7f = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:10px;\n                font-weight:bold;\n                color:#222222;\n                text-align:center;\n                white-space:nowrap;\n                background-color:rgba(255,255,255,0.75);\n                padding:2px 4px;\n                border-radius:4px;\n                transform:translate(-50%, -100%);\n            \"\u003e\n                Colegio Santa Maria\n            \u003c/div\u003e\n            "});
+            marker_f0c6172dd7e9cc2647b941252842dd32.setIcon(div_icon_3c0ebbcd6f052e5014bc9e9a99bb1f7f);
+        
+    
+            var circle_marker_808966035cdedca9eb2a1ee77392221a = L.circleMarker(
+                [-33.36168265574101, -70.71978549050489],
+                {"bubblingMouseEvents": true, "color": "#d94b9aff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d94b9aff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 17, "stroke": true, "weight": 3}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+        var popup_8c811a731946ef5dc6a4ffd7a76f252d = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_5c1520fc6da4e2d524c1b9f23e9d4823 = $(`<div id="html_5c1520fc6da4e2d524c1b9f23e9d4823" style="width: 100.0%; height: 100.0%;">         <b>Colegio Santiago - Quilicura</b><br>         Votos: 95         </div>`)[0];
+                popup_8c811a731946ef5dc6a4ffd7a76f252d.setContent(html_5c1520fc6da4e2d524c1b9f23e9d4823);
+            
+        
+
+        circle_marker_808966035cdedca9eb2a1ee77392221a.bindPopup(popup_8c811a731946ef5dc6a4ffd7a76f252d)
+        ;
+
+        
+    
+    
+            var marker_03aa96b5191dc0a19ca930ee5b3a4b28 = L.marker(
+                [-33.36168265574101, -70.71978549050489],
+                {}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+            var div_icon_25a0dd34729c0d9c25761f76af6008c4 = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:12px;\n                font-weight:bold;\n                color:#4a0000;\n                text-align:center;\n                transform:translate(-50%, -50%);\n            \"\u003e\n                95\n            \u003c/div\u003e\n            "});
+            marker_03aa96b5191dc0a19ca930ee5b3a4b28.setIcon(div_icon_25a0dd34729c0d9c25761f76af6008c4);
+        
+    
+            var marker_e973dd5822b9fd63160f3581946f6ed5 = L.marker(
+                [-33.36123265574101, -70.71978549050489],
+                {}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+            var div_icon_db8cf9f710afcfa675d285a3c16bca6c = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:10px;\n                font-weight:bold;\n                color:#222222;\n                text-align:center;\n                white-space:nowrap;\n                background-color:rgba(255,255,255,0.75);\n                padding:2px 4px;\n                border-radius:4px;\n                transform:translate(-50%, -100%);\n            \"\u003e\n                Colegio Santiago - Quilicura\n            \u003c/div\u003e\n            "});
+            marker_e973dd5822b9fd63160f3581946f6ed5.setIcon(div_icon_db8cf9f710afcfa675d285a3c16bca6c);
+        
+    
+            var circle_marker_4eb8eeca32a07fcea9050ed3a2ed33b3 = L.circleMarker(
+                [-33.36586942297406, -70.73280054397951],
+                {"bubblingMouseEvents": true, "color": "#fcbbc6ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fcbbc6ff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 17, "stroke": true, "weight": 3}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+        var popup_c946c9574f69746bb603e8c8d7196d0f = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_ec10436deca1f310b632e4dbbc25d3c6 = $(`<div id="html_ec10436deca1f310b632e4dbbc25d3c6" style="width: 100.0%; height: 100.0%;">         <b>Complejo Educacional Jose Miguel Carrera</b><br>         Votos: 56         </div>`)[0];
+                popup_c946c9574f69746bb603e8c8d7196d0f.setContent(html_ec10436deca1f310b632e4dbbc25d3c6);
+            
+        
+
+        circle_marker_4eb8eeca32a07fcea9050ed3a2ed33b3.bindPopup(popup_c946c9574f69746bb603e8c8d7196d0f)
+        ;
+
+        
+    
+    
+            var marker_f7a32f17b07ef7fa582f008bae9d8b29 = L.marker(
+                [-33.36586942297406, -70.73280054397951],
+                {}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+            var div_icon_e16b28c868a1066af58e6a1eaea9f40f = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:12px;\n                font-weight:bold;\n                color:#4a0000;\n                text-align:center;\n                transform:translate(-50%, -50%);\n            \"\u003e\n                56\n            \u003c/div\u003e\n            "});
+            marker_f7a32f17b07ef7fa582f008bae9d8b29.setIcon(div_icon_e16b28c868a1066af58e6a1eaea9f40f);
+        
+    
+            var marker_4e6cda4874fb77899e0105e4e044d331 = L.marker(
+                [-33.36541942297406, -70.73280054397951],
+                {}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+            var div_icon_65d5d090c23c8f9343983abef117f401 = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:10px;\n                font-weight:bold;\n                color:#222222;\n                text-align:center;\n                white-space:nowrap;\n                background-color:rgba(255,255,255,0.75);\n                padding:2px 4px;\n                border-radius:4px;\n                transform:translate(-50%, -100%);\n            \"\u003e\n                Complejo Educacional Jose Miguel Carrera\n            \u003c/div\u003e\n            "});
+            marker_4e6cda4874fb77899e0105e4e044d331.setIcon(div_icon_65d5d090c23c8f9343983abef117f401);
+        
+    
+            var circle_marker_e311ba10c0110f190aa0b39b4e6f2f69 = L.circleMarker(
+                [-33.35615757571854, -70.73747089050518],
+                {"bubblingMouseEvents": true, "color": "#e468a3ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e468a3ff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 17, "stroke": true, "weight": 3}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+        var popup_0af1504ef700d320540fd76d2b0d10f5 = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_03b73a3d9e015f80333a01cdcdcf01c3 = $(`<div id="html_03b73a3d9e015f80333a01cdcdcf01c3" style="width: 100.0%; height: 100.0%;">         <b>Escuela Ana Frank</b><br>         Votos: 87         </div>`)[0];
+                popup_0af1504ef700d320540fd76d2b0d10f5.setContent(html_03b73a3d9e015f80333a01cdcdcf01c3);
+            
+        
+
+        circle_marker_e311ba10c0110f190aa0b39b4e6f2f69.bindPopup(popup_0af1504ef700d320540fd76d2b0d10f5)
+        ;
+
+        
+    
+    
+            var marker_afdf26e23cffe695d3dddbc4dc2e8b35 = L.marker(
+                [-33.35615757571854, -70.73747089050518],
+                {}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+            var div_icon_b5246bf902ebc26c55a156374233e00b = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:12px;\n                font-weight:bold;\n                color:#4a0000;\n                text-align:center;\n                transform:translate(-50%, -50%);\n            \"\u003e\n                87\n            \u003c/div\u003e\n            "});
+            marker_afdf26e23cffe695d3dddbc4dc2e8b35.setIcon(div_icon_b5246bf902ebc26c55a156374233e00b);
+        
+    
+            var marker_c8e9c294e48159f734abbf33af7b1184 = L.marker(
+                [-33.35570757571854, -70.73747089050518],
+                {}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+            var div_icon_4cbd4b840338a204e4e49edd95e8e2b3 = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:10px;\n                font-weight:bold;\n                color:#222222;\n                text-align:center;\n                white-space:nowrap;\n                background-color:rgba(255,255,255,0.75);\n                padding:2px 4px;\n                border-radius:4px;\n                transform:translate(-50%, -100%);\n            \"\u003e\n                Escuela Ana Frank\n            \u003c/div\u003e\n            "});
+            marker_c8e9c294e48159f734abbf33af7b1184.setIcon(div_icon_4cbd4b840338a204e4e49edd95e8e2b3);
+        
+    
+            var circle_marker_974de27bf2fb1cf139601d1000ce388d = L.circleMarker(
+                [-33.37058587407571, -70.74389284632802],
+                {"bubblingMouseEvents": true, "color": "#f99ab4ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f99ab4ff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 17, "stroke": true, "weight": 3}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+        var popup_e47af7b207867824906f30b3b11f0c5d = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_4e0f7170137db6ac5ff7fc1fe2b0714d = $(`<div id="html_4e0f7170137db6ac5ff7fc1fe2b0714d" style="width: 100.0%; height: 100.0%;">         <b>Escuela El Mañio</b><br>         Votos: 73         </div>`)[0];
+                popup_e47af7b207867824906f30b3b11f0c5d.setContent(html_4e0f7170137db6ac5ff7fc1fe2b0714d);
+            
+        
+
+        circle_marker_974de27bf2fb1cf139601d1000ce388d.bindPopup(popup_e47af7b207867824906f30b3b11f0c5d)
+        ;
+
+        
+    
+    
+            var marker_7037aa7d9529083b7cda7c8301e4a5fc = L.marker(
+                [-33.37058587407571, -70.74389284632802],
+                {}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+            var div_icon_dfa4e9d04133f441ac2d0227749e6b27 = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:12px;\n                font-weight:bold;\n                color:#4a0000;\n                text-align:center;\n                transform:translate(-50%, -50%);\n            \"\u003e\n                73\n            \u003c/div\u003e\n            "});
+            marker_7037aa7d9529083b7cda7c8301e4a5fc.setIcon(div_icon_dfa4e9d04133f441ac2d0227749e6b27);
+        
+    
+            var marker_3e40838cea79d13636227208fcdba47f = L.marker(
+                [-33.37013587407571, -70.74389284632802],
+                {}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+            var div_icon_c4b8202a4c8364d8a579cfc5659eca34 = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:10px;\n                font-weight:bold;\n                color:#222222;\n                text-align:center;\n                white-space:nowrap;\n                background-color:rgba(255,255,255,0.75);\n                padding:2px 4px;\n                border-radius:4px;\n                transform:translate(-50%, -100%);\n            \"\u003e\n                Escuela El Ma\u00f1io\n            \u003c/div\u003e\n            "});
+            marker_3e40838cea79d13636227208fcdba47f.setIcon(div_icon_c4b8202a4c8364d8a579cfc5659eca34);
+        
+    
+            var circle_marker_84e813997e3d81d583c05982394ba7d0 = L.circleMarker(
+                [-33.366680266032304, -70.73590400399878],
+                {"bubblingMouseEvents": true, "color": "#ee81abff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ee81abff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 17, "stroke": true, "weight": 3}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+        var popup_728f11151800dcdaddbc1b241c44434d = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_4b54bc2a2208392c12f97cde64ecf085 = $(`<div id="html_4b54bc2a2208392c12f97cde64ecf085" style="width: 100.0%; height: 100.0%;">         <b>Escuela Estado de Michigan</b><br>         Votos: 80         </div>`)[0];
+                popup_728f11151800dcdaddbc1b241c44434d.setContent(html_4b54bc2a2208392c12f97cde64ecf085);
+            
+        
+
+        circle_marker_84e813997e3d81d583c05982394ba7d0.bindPopup(popup_728f11151800dcdaddbc1b241c44434d)
+        ;
+
+        
+    
+    
+            var marker_1405c69d7a4aa37cd8b2120225c0517f = L.marker(
+                [-33.366680266032304, -70.73590400399878],
+                {}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+            var div_icon_a856e2a3175aaefc843f2106a4306f69 = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:12px;\n                font-weight:bold;\n                color:#4a0000;\n                text-align:center;\n                transform:translate(-50%, -50%);\n            \"\u003e\n                80\n            \u003c/div\u003e\n            "});
+            marker_1405c69d7a4aa37cd8b2120225c0517f.setIcon(div_icon_a856e2a3175aaefc843f2106a4306f69);
+        
+    
+            var marker_c975588d964d8b62e322d0f5a6c334fd = L.marker(
+                [-33.366230266032304, -70.73590400399878],
+                {}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+            var div_icon_c00300736be1c6e2f4b842c58552d213 = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:10px;\n                font-weight:bold;\n                color:#222222;\n                text-align:center;\n                white-space:nowrap;\n                background-color:rgba(255,255,255,0.75);\n                padding:2px 4px;\n                border-radius:4px;\n                transform:translate(-50%, -100%);\n            \"\u003e\n                Escuela Estado de Michigan\n            \u003c/div\u003e\n            "});
+            marker_c975588d964d8b62e322d0f5a6c334fd.setIcon(div_icon_c00300736be1c6e2f4b842c58552d213);
+        
+    
+            var circle_marker_2062dab54acda74b92588e7ccbcaf8ed = L.circleMarker(
+                [-33.36640412391607, -70.71617113283416],
+                {"bubblingMouseEvents": true, "color": "#84047aff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#84047aff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 17, "stroke": true, "weight": 3}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+        var popup_53139842ed508b735d463a4eca5da123 = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_3d676167ab3936960a9087f0367c8d74 = $(`<div id="html_3d676167ab3936960a9087f0367c8d74" style="width: 100.0%; height: 100.0%;">         <b>Escuela Luis Cruz Martinez</b><br>         Votos: 140         </div>`)[0];
+                popup_53139842ed508b735d463a4eca5da123.setContent(html_3d676167ab3936960a9087f0367c8d74);
+            
+        
+
+        circle_marker_2062dab54acda74b92588e7ccbcaf8ed.bindPopup(popup_53139842ed508b735d463a4eca5da123)
+        ;
+
+        
+    
+    
+            var marker_8216b7672e245396b7ef74668101254b = L.marker(
+                [-33.36640412391607, -70.71617113283416],
+                {}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+            var div_icon_a71835418d7fec0e9bf9598bf35d7392 = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:12px;\n                font-weight:bold;\n                color:#4a0000;\n                text-align:center;\n                transform:translate(-50%, -50%);\n            \"\u003e\n                140\n            \u003c/div\u003e\n            "});
+            marker_8216b7672e245396b7ef74668101254b.setIcon(div_icon_a71835418d7fec0e9bf9598bf35d7392);
+        
+    
+            var marker_de04e03303e2c5f41d5ff17f2ae277b9 = L.marker(
+                [-33.36595412391607, -70.71617113283416],
+                {}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+            var div_icon_c53608685b2f7071b020b04be65ab27c = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:10px;\n                font-weight:bold;\n                color:#222222;\n                text-align:center;\n                white-space:nowrap;\n                background-color:rgba(255,255,255,0.75);\n                padding:2px 4px;\n                border-radius:4px;\n                transform:translate(-50%, -100%);\n            \"\u003e\n                Escuela Luis Cruz Martinez\n            \u003c/div\u003e\n            "});
+            marker_de04e03303e2c5f41d5ff17f2ae277b9.setIcon(div_icon_c53608685b2f7071b020b04be65ab27c);
+        
+    
+            var circle_marker_09f90617cd29baeee91e89bb195d292c = L.circleMarker(
+                [-33.36643464668743, -70.74719763283417],
+                {"bubblingMouseEvents": true, "color": "#dc529cff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc529cff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 17, "stroke": true, "weight": 3}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+        var popup_98444e3b12f41749e35d26607174342a = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_0355e50ff620e21ddcc6a117d9f806ad = $(`<div id="html_0355e50ff620e21ddcc6a117d9f806ad" style="width: 100.0%; height: 100.0%;">         <b>Escuela Mercedes Fontecilla</b><br>         Votos: 93         </div>`)[0];
+                popup_98444e3b12f41749e35d26607174342a.setContent(html_0355e50ff620e21ddcc6a117d9f806ad);
+            
+        
+
+        circle_marker_09f90617cd29baeee91e89bb195d292c.bindPopup(popup_98444e3b12f41749e35d26607174342a)
+        ;
+
+        
+    
+    
+            var marker_6df4d1d82776c6bb9a181a6c44551a5b = L.marker(
+                [-33.36643464668743, -70.74719763283417],
+                {}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+            var div_icon_f1d82eec0ed28771886702eef7c96b8b = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:12px;\n                font-weight:bold;\n                color:#4a0000;\n                text-align:center;\n                transform:translate(-50%, -50%);\n            \"\u003e\n                93\n            \u003c/div\u003e\n            "});
+            marker_6df4d1d82776c6bb9a181a6c44551a5b.setIcon(div_icon_f1d82eec0ed28771886702eef7c96b8b);
+        
+    
+            var marker_8a82c077d65880a5b501fe19b07661dd = L.marker(
+                [-33.36598464668743, -70.74719763283417],
+                {}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+            var div_icon_be08c1f6169eea4284247eb83d31cefd = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:10px;\n                font-weight:bold;\n                color:#222222;\n                text-align:center;\n                white-space:nowrap;\n                background-color:rgba(255,255,255,0.75);\n                padding:2px 4px;\n                border-radius:4px;\n                transform:translate(-50%, -100%);\n            \"\u003e\n                Escuela Mercedes Fontecilla\n            \u003c/div\u003e\n            "});
+            marker_8a82c077d65880a5b501fe19b07661dd.setIcon(div_icon_be08c1f6169eea4284247eb83d31cefd);
+        
+    
+            var circle_marker_ca9c5941e836ed7e1ed6725a1b3711f1 = L.circleMarker(
+                [-33.34821016574314, -70.72811741749373],
+                {"bubblingMouseEvents": true, "color": "#fcb9c5ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fcb9c5ff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 17, "stroke": true, "weight": 3}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+        var popup_1a8a40adc60d6756cb1f868afcabf146 = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_0231742d073f409588a97d2fe0440a9e = $(`<div id="html_0231742d073f409588a97d2fe0440a9e" style="width: 100.0%; height: 100.0%;">         <b>Escuela Palmares Oriente</b><br>         Votos: 57         </div>`)[0];
+                popup_1a8a40adc60d6756cb1f868afcabf146.setContent(html_0231742d073f409588a97d2fe0440a9e);
+            
+        
+
+        circle_marker_ca9c5941e836ed7e1ed6725a1b3711f1.bindPopup(popup_1a8a40adc60d6756cb1f868afcabf146)
+        ;
+
+        
+    
+    
+            var marker_96316a5cd2cd740e9d0a79f2d063da48 = L.marker(
+                [-33.34821016574314, -70.72811741749373],
+                {}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+            var div_icon_a2efe0f899a1ef163894f6276519c7c0 = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:12px;\n                font-weight:bold;\n                color:#4a0000;\n                text-align:center;\n                transform:translate(-50%, -50%);\n            \"\u003e\n                57\n            \u003c/div\u003e\n            "});
+            marker_96316a5cd2cd740e9d0a79f2d063da48.setIcon(div_icon_a2efe0f899a1ef163894f6276519c7c0);
+        
+    
+            var marker_7a2cea187a19da1d2c34e6da1ccfb5ef = L.marker(
+                [-33.34776016574314, -70.72811741749373],
+                {}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+            var div_icon_570d607177fcb6326b7322290238431e = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:10px;\n                font-weight:bold;\n                color:#222222;\n                text-align:center;\n                white-space:nowrap;\n                background-color:rgba(255,255,255,0.75);\n                padding:2px 4px;\n                border-radius:4px;\n                transform:translate(-50%, -100%);\n            \"\u003e\n                Escuela Palmares Oriente\n            \u003c/div\u003e\n            "});
+            marker_7a2cea187a19da1d2c34e6da1ccfb5ef.setIcon(div_icon_570d607177fcb6326b7322290238431e);
+        
+    
+            var circle_marker_15d28700457b70ed6522643a7adc1678 = L.circleMarker(
+                [-33.36579372693272, -70.75421313283424],
+                {"bubblingMouseEvents": true, "color": "#b61586ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#b61586ff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 17, "stroke": true, "weight": 3}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+        var popup_d70a5a0fcd18f00f36a30bc4fdb78721 = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_db73742c7e1cb175803acf45206d81e4 = $(`<div id="html_db73742c7e1cb175803acf45206d81e4" style="width: 100.0%; height: 100.0%;">         <b>Escuela Profesora Maria Luisa Sepulveda</b><br>         Votos: 116         </div>`)[0];
+                popup_d70a5a0fcd18f00f36a30bc4fdb78721.setContent(html_db73742c7e1cb175803acf45206d81e4);
+            
+        
+
+        circle_marker_15d28700457b70ed6522643a7adc1678.bindPopup(popup_d70a5a0fcd18f00f36a30bc4fdb78721)
+        ;
+
+        
+    
+    
+            var marker_0bf5301fb19a8f6d49f39a72318a42ab = L.marker(
+                [-33.36579372693272, -70.75421313283424],
+                {}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+            var div_icon_3e90ae884ef5b1977511f7d3393b67ec = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:12px;\n                font-weight:bold;\n                color:#4a0000;\n                text-align:center;\n                transform:translate(-50%, -50%);\n            \"\u003e\n                116\n            \u003c/div\u003e\n            "});
+            marker_0bf5301fb19a8f6d49f39a72318a42ab.setIcon(div_icon_3e90ae884ef5b1977511f7d3393b67ec);
+        
+    
+            var marker_53ef28ad23cf3a7ef47257ca2739e044 = L.marker(
+                [-33.36534372693272, -70.75421313283424],
+                {}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+            var div_icon_d8aca4d5b1b6e60436fd58adcdf907be = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:10px;\n                font-weight:bold;\n                color:#222222;\n                text-align:center;\n                white-space:nowrap;\n                background-color:rgba(255,255,255,0.75);\n                padding:2px 4px;\n                border-radius:4px;\n                transform:translate(-50%, -100%);\n            \"\u003e\n                Escuela Profesora Maria Luisa Sepulveda\n            \u003c/div\u003e\n            "});
+            marker_53ef28ad23cf3a7ef47257ca2739e044.setIcon(div_icon_d8aca4d5b1b6e60436fd58adcdf907be);
+        
+    
+            var circle_marker_c4ad024ff6d1a5158c1e21e57637bae2 = L.circleMarker(
+                [-33.35368947758647, -70.75330724632875],
+                {"bubblingMouseEvents": true, "color": "#fba7baff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fba7baff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 17, "stroke": true, "weight": 3}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+        var popup_79a2d83d5c41ff7ad4f5e2e55b9873fa = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_1fda29fa8f3610e08914d4f9009c3c39 = $(`<div id="html_1fda29fa8f3610e08914d4f9009c3c39" style="width: 100.0%; height: 100.0%;">         <b>Liceo Bicentenario Francisco Bilbao Barquin de quilicura</b><br>         Votos: 67         </div>`)[0];
+                popup_79a2d83d5c41ff7ad4f5e2e55b9873fa.setContent(html_1fda29fa8f3610e08914d4f9009c3c39);
+            
+        
+
+        circle_marker_c4ad024ff6d1a5158c1e21e57637bae2.bindPopup(popup_79a2d83d5c41ff7ad4f5e2e55b9873fa)
+        ;
+
+        
+    
+    
+            var marker_732578db4d5a499c8d6bd103b9f6fd0f = L.marker(
+                [-33.35368947758647, -70.75330724632875],
+                {}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+            var div_icon_b19a9a45bae88b43b6cf61cb6a8ae6fe = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:12px;\n                font-weight:bold;\n                color:#4a0000;\n                text-align:center;\n                transform:translate(-50%, -50%);\n            \"\u003e\n                67\n            \u003c/div\u003e\n            "});
+            marker_732578db4d5a499c8d6bd103b9f6fd0f.setIcon(div_icon_b19a9a45bae88b43b6cf61cb6a8ae6fe);
+        
+    
+            var marker_d335b390c318f8c6a02c7f8b17b9e3a9 = L.marker(
+                [-33.35323947758647, -70.75330724632875],
+                {}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+            var div_icon_351eaedc5a57dfcb83ea96596777f8be = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:10px;\n                font-weight:bold;\n                color:#222222;\n                text-align:center;\n                white-space:nowrap;\n                background-color:rgba(255,255,255,0.75);\n                padding:2px 4px;\n                border-radius:4px;\n                transform:translate(-50%, -100%);\n            \"\u003e\n                Liceo Bicentenario Francisco Bilbao Barquin de quilicura\n            \u003c/div\u003e\n            "});
+            marker_d335b390c318f8c6a02c7f8b17b9e3a9.setIcon(div_icon_351eaedc5a57dfcb83ea96596777f8be);
+        
+    
+            var circle_marker_669f568b5a96d082259e8abac7b89a15 = L.circleMarker(
+                [-33.36532496324129, -70.7423045886577],
+                {"bubblingMouseEvents": true, "color": "#d64497ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d64497ff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 17, "stroke": true, "weight": 3}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+        var popup_5a52c5f703621df68970f178e102a29c = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_bd1a6db8dc43860ddd6335770c510cfd = $(`<div id="html_bd1a6db8dc43860ddd6335770c510cfd" style="width: 100.0%; height: 100.0%;">         <b>Liceo Jose Domingo Cañas</b><br>         Votos: 97         </div>`)[0];
+                popup_5a52c5f703621df68970f178e102a29c.setContent(html_bd1a6db8dc43860ddd6335770c510cfd);
+            
+        
+
+        circle_marker_669f568b5a96d082259e8abac7b89a15.bindPopup(popup_5a52c5f703621df68970f178e102a29c)
+        ;
+
+        
+    
+    
+            var marker_f2fd6cd137a36ef6c8d3b1c22e0ec624 = L.marker(
+                [-33.36532496324129, -70.7423045886577],
+                {}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+            var div_icon_7cb28c248cce6738d1ec1644a3a1dfb5 = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:12px;\n                font-weight:bold;\n                color:#4a0000;\n                text-align:center;\n                transform:translate(-50%, -50%);\n            \"\u003e\n                97\n            \u003c/div\u003e\n            "});
+            marker_f2fd6cd137a36ef6c8d3b1c22e0ec624.setIcon(div_icon_7cb28c248cce6738d1ec1644a3a1dfb5);
+        
+    
+            var marker_8547d03034f87b4ae8245b9fc9386bc8 = L.marker(
+                [-33.36487496324129, -70.7423045886577],
+                {}
+            ).addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+    
+            var div_icon_9255fc2394b28b753c444b80e801998f = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:10px;\n                font-weight:bold;\n                color:#222222;\n                text-align:center;\n                white-space:nowrap;\n                background-color:rgba(255,255,255,0.75);\n                padding:2px 4px;\n                border-radius:4px;\n                transform:translate(-50%, -100%);\n            \"\u003e\n                Liceo Jose Domingo Ca\u00f1as\n            \u003c/div\u003e\n            "});
+            marker_8547d03034f87b4ae8245b9fc9386bc8.setIcon(div_icon_9255fc2394b28b753c444b80e801998f);
+        
+    
+            tile_layer_376ad7fa4ce8d9779cdc251c45942d52.addTo(map_6b01a5d4a402b84ccbc3ada3c00e5d2b);
+        
+</script>
+</html>
